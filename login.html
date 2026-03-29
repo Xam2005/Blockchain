@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Box login */
+.box {
+    width: 350px;
+    padding: 30px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.05);
+    box-shadow: 0 0 25px rgba(0,255,255,0.4);
+    text-align: center;
+    backdrop-filter: blur(10px);
+}
+
+/* Tiêu đề */
+.box h2 {
+    color: #00ffe0;
+}
+
+/* Input */
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: none;
+    background: rgba(0,0,0,0.5);
+    color: #00ffe0;
+}
+
+/* Button */
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(45deg, #00ffe0, #00c3aa);
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #00ffe0;
+}
+
+/* Error */
+.error {
+    color: red;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>🔐 Blockchain Login</h2>
+
+    <form method="POST">
+        <input type="text" name="username" placeholder="👤 Username" required>
+        <input type="password" name="password" placeholder="🔑 Password" required>
+
+        <button type="submit">Đăng nhập</button>
+    </form>
+
+    <!-- Hiển thị lỗi -->
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <p style="margin-top:10px; color:#aaa;">
+        Demo: admin / 123
+    </p>
+</div>
+
+</body>
+</html>
